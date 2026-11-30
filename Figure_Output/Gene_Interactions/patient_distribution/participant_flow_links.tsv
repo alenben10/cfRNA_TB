@@ -1,0 +1,12 @@
+source	target	participants
+all	included	251
+included	clinical:TB positive	142
+clinical:TB positive	age:TB positive:Adults	142
+age:TB positive:Adults	study:TB positive:Adults:TBSQUARE	35
+age:TB positive:Adults	study:TB positive:Adults:GHL	57
+age:TB positive:Adults	study:TB positive:Adults:R2D2	50
+included	clinical:TB negative	109
+clinical:TB negative	age:TB negative:Adults	109
+age:TB negative:Adults	study:TB negative:Adults:TBSQUARE	25
+age:TB negative:Adults	study:TB negative:Adults:GHL	36
+age:TB negative:Adults	study:TB negative:Adults:R2D2	48

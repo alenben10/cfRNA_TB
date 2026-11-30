@@ -1,0 +1,100 @@
+{
+  "source_notebook": "Scripts_For_Manuscript/gene_interactions.ipynb",
+  "source_notebook_sha256": "96f0e1e11fa95d5e95d12f14b7b63c1a7d4e04c1986a415121ff946c98991d3f",
+  "design_reference": "../../cfRNA_TB_overview/notebooks/01_patient_distribution.ipynb",
+  "input_sha256": {
+    "Files_For_Manuscript/metadata.train.tsv": "94d32911a0a262170a1e4335edfd4f4361e3673419806ab9a0204a88a3747c73",
+    "Files_For_Manuscript/counts.train.tsv": "a0ab4a4aad94971d461af4f497e54b5c44edee4da9b92e4f66a20d9be9510e50",
+    "Files_For_Manuscript/metadata.test.tsv": "8f8cb59eb154181ed98e619079821d924e724f0e4320b982360b7595354f5b7b",
+    "Files_For_Manuscript/counts.test.tsv": "f72ca78638c7cf5a9bdf8d6fa703fc4254b2957700e2552c5fabf13776c8b502",
+    "Files_For_Manuscript/metadata.val.tsv": "ca53eacbe8378b27f07e20ff9ef750f47e9663baad4993d975070c58d6f7a2e1",
+    "Files_For_Manuscript/counts.val.tsv": "f29ccb2bdcf9adf9826ae7a105ed0c3640a0dc7558ad6e56c9f943359b7a4044"
+  },
+  "model_reference_sha256": "81e389c984905a46cca8a945738e9708c085df616093b22db8bd1dc83d0dd981",
+  "unit": "Modeled sample; participant identity follows the source notebook",
+  "identity_limit": "No independent subject_id in source split metadata",
+  "additional_filters": null,
+  "package_versions": {
+    "numpy": "1.26.4",
+    "pandas": "2.3.3",
+    "matplotlib": "3.9.4"
+  },
+  "report_settings": {
+    "adult_age": 18,
+    "seed": 87,
+    "split_order": [
+      "train",
+      "test",
+      "val"
+    ]
+  },
+  "report_counts": {
+    "Modeled samples in source": 251,
+    "Samples in this report": 251,
+    "Samples shown on age axes": 251,
+    "Adults (age \u226518 years)": 251,
+    "Children (age <18 years)": 0,
+    "Age missing (included in counts)": 0,
+    "Country not recorded": 0,
+    "Recorded QC pass": 251
+  },
+  "participant_flow": {
+    "selection_counts": {
+      "Included": 251
+    },
+    "branch_stages": [
+      "Clinical label",
+      "Age group",
+      "Study / cohort"
+    ],
+    "clinical_counts": {
+      "TB positive": 142,
+      "TB negative": 109
+    },
+    "count_conservation_checked": true
+  },
+  "figures": [
+    "participant_flow",
+    "age_by_study_country",
+    "age_histograms",
+    "clinical_groups_by_country_study",
+    "clinical_groups_by_split",
+    "read_lengths_by_study"
+  ],
+  "output_sha256": {
+    "age_by_study_country.pdf": "4c1e2a5790e48e7ea1c8b6fef68b03a80eceedcfcf6ea62cf1ba7a5ab0a91eea",
+    "age_by_study_country.png": "bbbea312cb8ff797cd141c33cf2ff74ac6deb49d72d7d7a52507df88228b36ba",
+    "age_by_study_country.svg": "a226bd89f0e0933206471dc8edead3489d5eb4e48abb8544d3a519b3a70c29a7",
+    "age_histograms.pdf": "d4c467c8dde9a9ee2176eabead5aee213a3db37f5472ef3a8bfd41282732246c",
+    "age_histograms.png": "41fb56d07e3f3ce126d9e51674faf2000814225c8fcbfd2085d79eab8b29f53d",
+    "age_histograms.svg": "befcd404ddef2cc50475b873968eb185e01344ea38b0370bb0048caef00b297e",
+    "clinical_groups_by_country.tsv": "a19a045b51ac4eacae0c9200526186711ba39d79b4de43bb3f9684209be6a070",
+    "clinical_groups_by_country_study.pdf": "23f33d4ebca07ae7016d41b87428a2201e1348785d191827e6c1da7a1f67ed77",
+    "clinical_groups_by_country_study.png": "cf95fd3dfebe09041e19b0dbc0ede22f0be88839c6a25feea1cac5d69f025aae",
+    "clinical_groups_by_country_study.svg": "9163ca9205ee5afad0d3b7a43f38604c531fedca02e66966e0f700103c82effb",
+    "clinical_groups_by_split.pdf": "0266d84f9cc633a94c5c2bf7c5bd0e07f26617a49f97a42b6f4ccac30ea5492f",
+    "clinical_groups_by_split.png": "a6ad6fe07b07312e2e143b13433d21061fcc41f567de238af8141921e384a61f",
+    "clinical_groups_by_split.svg": "c9326a67ba0b4d54b92736eb0606dcaae3bac9cef266f17e38f0bffc4b711d9e",
+    "clinical_groups_by_split_study.tsv": "3d0de1f16ef9a0b475fd51f5482ff36bcc2ef19359e19551772f2af97e3cc008",
+    "clinical_groups_by_study.tsv": "03b38098aff325eb19a08ba87f78c60879af9b77a354e41881362e9ee7608118",
+    "clinical_summary.tsv": "0bf580b7e1a9b907704a94f780a42951e669edbce95c306968ef16e7969e638d",
+    "input_checks.tsv": "9e503a0eec88d1fba2b7a4ba5502b1472a699946180346dfdac32b3dc66d1e2a",
+    "participant_flow.pdf": "7ab0ab6294fc763a351757cf5a802f034a4f84796b07044273edb891524ea3e3",
+    "participant_flow.png": "d1cff03d705baf744759e8c1e9a52fe1ccf3fb5b5999449970ee4255deba3e73",
+    "participant_flow.svg": "c6d41f589f4b84dd5986c890cd3740345e6c3b7dc69b074a791661a727742eee",
+    "participant_flow_age_studies.tsv": "fcc48ef056802c3e9e439f34be29a055da4522dfc8ba4cfdd58b9efb623605bc",
+    "participant_flow_clinical_age.tsv": "dafa7b04256d0c4d56eada3f7fb5b21ed5ec11547f10aa2935d427c6213d4777",
+    "participant_flow_links.tsv": "be0f67691133bd7a545c6395b0439498eb92e8926ba52907aa94a02705eef27b",
+    "participant_flow_nodes.tsv": "9026e5b16ff445ce83da380d52cf7a1f411e730af9af0e85bcdcd68274d6d468",
+    "participant_flow_studies.tsv": "9ccd8a91cabf89eb66ffe3935a4e7ea582d8a4a721b16ae79f1466e498f7de0c",
+    "participants.tsv": "35949d1ed3b9c87268cdcea6f87daefc4bee18acfcf09c6f8f9cdd3552a28088",
+    "read_lengths_by_study.pdf": "0f5105b28fe49ba6e7e95520361a110430b2e2f9b7d2272b5db38a4c2513b30f",
+    "read_lengths_by_study.png": "6d461f94f7f397db00f6bca9fdcb9db96151e12035526ad848d42d9064b87076",
+    "read_lengths_by_study.svg": "7b62f881cae44bebad7940f45e82e365295690307c74d41c426daeb4cb6d253c",
+    "split_summary.tsv": "0d7b9ebde1b2472685b13e09d2adfb36c746d4d78d867d86cefd9117ac262d07",
+    "study_by_split.tsv": "1dd46a5086ce92c60c00332b5cf52fb7a47f8a5535023d386cb70a85ae7973ad",
+    "technical_count_layout_by_study.tsv": "58b9a5ed4dac7e989910cfb39a78827ea8ada7c1477ea8dc01dcd4181ab36b52",
+    "technical_original_layout_by_study.tsv": "217beaa81be3694f274a783b3613ca74efa078f129c92e47990fdd62d89f3561",
+    "technical_summary.tsv": "bd0843d570f7104713ca00f68ee35f285e0d634be2c24a350bd42e4a47868197"
+  }
+}

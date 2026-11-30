@@ -1,0 +1,4 @@
+split	TB positive	TB negative	Total
+train	73	57	130
+test	34	27	61
+val	35	25	60

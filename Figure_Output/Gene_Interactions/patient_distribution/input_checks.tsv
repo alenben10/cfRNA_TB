@@ -1,0 +1,4 @@
+split	metadata_samples	count_columns	matching_membership	matching_raw_order
+train	130	130	True	True
+test	61	61	True	True
+val	60	60	True	True

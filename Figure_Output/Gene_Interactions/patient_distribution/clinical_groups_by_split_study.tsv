@@ -1,0 +1,11 @@
+split	cohort	clinical_label	samples
+test	GHL	TB negative	12
+test	GHL	TB positive	18
+test	R2D2	TB negative	15
+test	R2D2	TB positive	16
+train	GHL	TB negative	24
+train	GHL	TB positive	39
+train	R2D2	TB negative	33
+train	R2D2	TB positive	34
+val	TBSQUARE	TB negative	25
+val	TBSQUARE	TB positive	35

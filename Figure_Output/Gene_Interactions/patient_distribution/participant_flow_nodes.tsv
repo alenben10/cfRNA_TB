@@ -1,0 +1,13 @@
+node	stage	label	clinical_label	participants
+all	Inventory	Modeled samples		251
+included	Report selection	Included		251
+clinical:TB positive	Clinical label	TB positive	TB positive	142
+age:TB positive:Adults	Age group	Adults	TB positive	142
+study:TB positive:Adults:TBSQUARE	Study / cohort	TBSQUARE	TB positive	35
+study:TB positive:Adults:GHL	Study / cohort	GHL	TB positive	57
+study:TB positive:Adults:R2D2	Study / cohort	R2D2	TB positive	50
+clinical:TB negative	Clinical label	TB negative	TB negative	109
+age:TB negative:Adults	Age group	Adults	TB negative	109
+study:TB negative:Adults:TBSQUARE	Study / cohort	TBSQUARE	TB negative	25
+study:TB negative:Adults:GHL	Study / cohort	GHL	TB negative	36
+study:TB negative:Adults:R2D2	Study / cohort	R2D2	TB negative	48

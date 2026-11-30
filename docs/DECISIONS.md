@@ -183,3 +183,159 @@ Validation is limited to the new plotting cells and saved-score adapters, not a 
 **Evidence / reasoning:** Exact `sample_id` joins to `Files_For_Manuscript/metadata.train.tsv`, `metadata.test.tsv` and `metadata.val.tsv` give 130 adults aged 18–83, 61 adults aged 18–85 and 60 adults aged 18–65, respectively. The recorded numeric `age` field is complete; there is no `age_group` field and there are no participants younger than 18 or of unknown age. Nine panels include all three splits; the two cutoff panels contain only the 61 test participants. Age was not inferred from sample IDs, cohort membership or disease labels. Preserve these scientific inputs and saved scores while adding the conditional renderer support used by the related repositories.
 
 **Validation:** Recorded-age joins passed for all 11 saved-prediction panels. All 82 protected generated artifacts, notebooks and split-metadata files remain byte-identical; none required re-execution. Adult-only probability and decision-score panels produced exactly the same rendered pixels under the new and preceding renderer, both with absent age-group fields and with explicit adult labels. A separate synthetic mixed-age check verified pediatric/adult/unknown color cells, exact x alignment, conditional legend keys, and visible third-row spacing. The synthetic check is not a clinical result. No predictions, threshold, participant eligibility or model setting changed.
+
+## 2026-10-27 — Training-seed and gene-selection stability
+
+Add [model_seed_stability.ipynb](../Scripts_For_Manuscript/model_seed_stability.ipynb)
+as a separate, executable notebook. Repeat all 16 existing model specifications
+on each of the two six-gene panels across 50 training seeds (87–136). Also repeat
+the existing fivefold-CV forward selection for its ten predictive classifiers
+across 20 seeds (87–106), changing both the estimator seed and training-fold
+assignment. Keep the 130 training, 61 test, and 60 external-validation
+participants fixed. Reuse the ordered 142-gene candidate pool, saved VST values,
+preprocessing, classifier settings, correlation tie-breaker, and numerical gain
+threshold. DE screening, VST estimation, and add/remove/swap refinement are not
+repeated. Test and validation outcomes never select genes or seeds.
+
+Show AUC boxes and individual seed points for all three splits, an example
+participant probability plot, and the 12 most frequently selected genes per
+classifier. Export all 142 gene frequencies, with explicit completed-run
+denominators. Seed spread is descriptive variability on the same people, not
+a confidence interval for new participants; no best seed is retained. Generated
+figures, predictions, metrics, failures, and provenance are kept in the existing
+Git-ignored `Figure_Output/Model_Evaluation/seed_stability/` directory.
+
+**Execution:** All 1,600 fixed-panel fits succeeded. Of 200 requested selection
+runs, 197 succeeded; neural-network seeds 89, 90, and 91 failed during candidate
+fitting with L-BFGS line-search convergence warnings. Preserve those failures
+and the original model settings. Neural-network selection plots therefore use
+17 completed runs, while the other nine classifiers use 20. The initial notebook
+execution completed under `cfrna-tb` in 830 seconds as a detached server process.
+Presentation refinements and additional checks were subsequently executed from
+the completed experiment's saved results.
+
+**Validation and limits:** Recomputed all 5,391 AUCs from 451,047 participant
+predictions and independently checked all 1,420 gene-frequency rows. All 204
+protected original artifacts remain byte-identical. Seed 87 reproduces all
+historical AUCs for 15 of 16 model specifications and the ordered selections
+for nine of ten classifiers. The neural network differs from its earlier saved
+run (maximum AUC difference 0.004572; nine selected genes instead of six), despite
+matching documented settings and package versions. Its current seed-87 fits
+repeat exactly; the historical difference remains explicitly reported, not
+absorbed into the seed-variation estimate. The five figures were inspected;
+the notebook passes structure, source compilation, and Ruff checks.
+
+### Training versus held-out AUC scatter plots
+
+Extend the same notebook with three scatter-plot grids: one for each fixed
+six-gene panel and one for repeated CV gene selection. Pair training AUC with
+test and external-validation AUC by experiment, panel, classifier, and seed.
+Use a separate facet for each classifier, shared equal-aspect axes, distinct
+test/validation symbols, an equality diagonal, and an outline around seed 87.
+Display completed/planned run counts and retain exact overlapping coordinates.
+
+These plots describe the relationship between apparent training performance
+and held-out performance. All final fits still use the same 130 training
+participants; the plots do not demonstrate hidden information in particular
+training sets or identify genes responsible for a performance gap.
+
+Execute only the added plotting cells from saved metrics. All 3,594 plotted
+coordinates match the original metrics exactly. Preserve the original 31
+notebook cells, five figures, and saved numerical results. Inspect all three
+new grids and record the extension in the existing verification JSON. PNG/PDF
+figures and the paired coordinate CSV use the same ignored output directory.
+
+### Paper baseline and elastic net in the repeated-selection comparison
+
+Extend section 5 onward with the existing elastic-net logistic-regression
+pipeline (`C=1`, `l1_ratio=0.5`, standardized features, fitted intercept) and a
+fixed paper comparator. Elastic net uses the same 20 seeds, fivefold training
+CV, forward-search rule, and unchanged solver settings as the existing controls.
+All 20 additional searches completed successfully in 82 seconds; their selected
+panels contain 3–17 genes. Reuse the earlier ten classifiers' completed results
+without changing their predictions, selected genes, histories, or three failures.
+
+The paper comparator uses the frozen six-gene reconstruction under
+`Files_For_Manuscript/gene_cutoff_reference/paper_model/`. The original serialized
+fit was unavailable; this reconstruction matches the original configuration and
+reported results. Verify the saved coefficients, VST inputs, participant IDs,
+labels, and AUCs before using its 251 predictions. Report one reference AUC per
+split, without inventing seed repetitions. The paper baseline is outside the
+new selection loop and frequency denominators. Its six fixed genes appear in a
+separate reference panel, while elastic-net frequencies count forward-search
+admissions, not necessarily nonzero final coefficients. No historical elastic-net
+CV selection is available, so its seed-87 comparison is marked unavailable.
+
+**Validation:** Execute all 20 new searches and refresh notebook presentation
+and checks from the saved experiments under `cfrna-tb`. The extended comparison
+contains 217 successful selection runs out of 220, plus the fixed paper reference.
+Recalculate 5,454 AUCs from 456,318 participant predictions, independently verify
+all 1,562 gene-frequency rows and 3,636 scatter coordinates, and preserve all 204
+protected source artifacts. Earlier fixed-panel exports and all original
+ten-model selection rows remain unchanged. Inspect the three changed figures;
+the notebook has eight embedded figures and no execution errors. Use an in-memory
+IPython history for headless execution to avoid a shared SQLite history lock.
+
+### Re-estimate the paper genes and fitted model under both selection rules
+
+At the user's request, add two fresh paper-GLM searches alongside the saved
+reference: **Paper GLM: original rule** and **Paper GLM: CV selection**. Both start
+with no selected genes and use raw VST, no intercept, no regularization, and the
+same fixed 142-gene pool. The first reproduces the paper's training
+AUC+sensitivity+specificity objective, correlation tie-breaker, and gain >0.01.
+It evaluates all candidates, including already-selected genes with deduplicated
+formula terms. The second uses mean fivefold training-held-out AUC, changing the
+fold seed and requiring gain >1e-12. This CV variant extends the paper method.
+
+Run each procedure afresh for all 20 seeds. After every search, refit its selected
+genes on all 130 training participants, estimate coefficients and the first
+training Youden cutoff using pROC-compatible probability midpoints, and freeze
+that cutoff for test/validation classification. Export coefficients, cutoffs,
+convergence/iteration counts, selected genes, search histories, probabilities,
+and AUC/accuracy/sensitivity/specificity. DE screening and VST estimation remain
+fixed, matching the other seed experiments. Keep the frozen paper reference
+separate from these newly fitted models.
+
+**Execution and interpretation:** All 40 additional runs succeeded in 53 seconds.
+Every original-rule execution recovered GBP5, BNIP3L, KLF6, DYSF, LASP1, PCBP1 in
+order, matching the saved reference probabilities and cutoff within 1e-12. The
+paper procedure is deterministic on these fixed inputs: identical results and
+100% gene frequencies are expected, not evidence about different training cohorts.
+The CV version selected 3–14 genes across seeds. The repeated-selection figures
+now contain 13 searched model specifications plus the separate saved reference.
+
+**Validation:** The original-rule audit matches all 994 R candidate composite
+scores within 5.33e-15. Check all new coefficients against 10,040 predictions and
+all 120 new metric rows against predictions and frozen training cutoffs. Preserve
+all earlier raw experiment exports and the 204 protected source artifacts. The
+extended notebook verifies 5,574 AUCs, 466,358 participant predictions, 1,846 gene
+frequencies, and 3,716 scatter coordinates. All three changed figures were
+inspected; earlier fixed-panel figures remain unchanged. Earlier neural-network
+failures remain documented: total successful searches are 257 of 260.
+
+### Show the fixed paper reference throughout step 8
+
+Add the saved paper reference as the first facet of both fixed-gene scatter
+grids, matching the repeated-selection grid. Reuse its two existing seedless
+coordinates without changing exports or counting extra fits. The captions
+explicitly retain the paper's original six genes, including in the XGBoost-gene
+comparison. Regenerate and inspect only the three step-8 figures from saved
+scores; all numerical tables and earlier notebook outputs remain unchanged.
+
+### Name and explain the selection criteria in stability figures
+
+Replace the display labels “Paper GLM: original rule” and “Paper GLM: CV selection”
+with “GLM: training composite score” and “GLM: fivefold CV AUC”. Define the composite
+as training AUC + sensitivity + specificity in each affected figure. Preserve the
+stored model IDs and all fitted results. Add a plain-language explanation and a
+descriptive AUC table from the saved runs: the same GLM receives different gene
+sets because candidate-scoring participants, objectives, and stopping rules differ.
+
+The training-composite model has higher observed test and external-validation AUC
+than the mean CV-selected model here. This supports a descriptive comparison on
+these participants, not general superiority of the selection procedure. Explain
+that both final models use all 130 training participants, fold fits guide gene
+selection, 20 CV runs are separate models rather than an ensemble, and deterministic
+20/20 frequencies do not test new training cohorts. Execute the presentation and
+new comparison table from saved data, inspect the three changed figures, and verify
+that all numerical CSV/gzip exports and fitting/search code remain unchanged.
